@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Calculator</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        /* Calculator Box */
+        
+        .calculator {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+        /* Display */
+        
+        .display {
+            width: 100%;
+            height: 60px;
+            font-size: 24px;
+            text-align: right;
+            border: none;
+            outline: none;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        /* Result Preview */
+        
+        .result {
+            color: #00ffcc;
+            text-align: right;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        /* Buttons Grid */
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 70px);
+            gap: 10px;
+        }
+        
+        button {
+            height: 60px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #2d2d44;
+            color: white;
+            transition: 0.2s;
+        }
+        
+        button:hover {
+            background: #44446a;
+        }
+        
+        .operator {
+            background: #ff9500;
+        }
+        
+        .equal {
+            background: #00c853;
+        }
+        
+        .clear {
+            background: #d32f2f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <!-- Display -->
+        <input type="text" id="display" class="display" readonly>
+
+        <!-- Live Result -->
+        <div id="result" class="result"></div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="deleteLast()">⌫</button>
+            <button class="operator" onclick="append('/')">÷</button>
+            <button class="operator" onclick="append('*')">×</button>
+
+            <button onclick="append('7')">7</button>
+            <button onclick="append('8')">8</button>
+            <button onclick="append('9')">9</button>
+            <button class="operator" onclick="append('-')">−</button>
+
+            <button onclick="append('4')">4</button>
+            <button onclick="append('5')">5</button>
+            <button onclick="append('6')">6</button>
+            <button class="operator" onclick="append('+')">+</button>
+
+            <button onclick="append('1')">1</button>
+            <button onclick="append('2')">2</button>
+            <button onclick="append('3')">3</button>
+            <button class="equal" onclick="calculate()">=</button>
+
+            <button onclick="append('0')">0</button>
+            <button onclick="append('.')">.</button>
+
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById("display");
+        let result = document.getElementById("result");
+
+        /* Append Values */
+        function append(value) {
+            display.value += value;
+            showResult();
+        }
+
+        /* Clear Display */
+        function clearDisplay() {
+            display.value = "";
+            result.innerText = "";
+        }
+
+        /* Delete Last Character */
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+            showResult();
+        }
+
+        /* Final Calculation */
+        function calculate() {
+            try {
+                display.value = eval(display.value);
+                result.innerText = "";
+            } catch {
+                result.innerText = "Error";
+            }
+        }
+
+        /* Live Result Preview */
+        function showResult() {
+            try {
+                result.innerText = eval(display.value);
+            } catch {
+                result.innerText = "";
+            }
+        }
+
+        /* Keyboard Support */
+        document.addEventListener("keydown", function(e) {
+
+            if (!isNaN(e.key) || "+-*/.".includes(e.key)) {
+                append(e.key);
+            } else if (e.key === "Enter") {
+                calculate();
+            } else if (e.key === "Backspace") {
+                deleteLast();
+            } else if (e.key === "Escape") {
+                clearDisplay();
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

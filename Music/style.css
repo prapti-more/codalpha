@@ -1,0 +1,40 @@
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+}
+
+.player {
+    width: 320px;
+    background: #222;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.controls button {
+    margin: 10px;
+    padding: 10px;
+    font-size: 18px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 10px 0;
+}
+
+#playlist div {
+    cursor: pointer;
+    padding: 5px;
+}
+
+#playlist div:hover {
+    background: #444;
+}
